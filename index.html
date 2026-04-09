@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projeto Agrinho: Foco em sustentabilidade e tecnologia no campo. Agro Forte para um futuro melhor.">
+    <title>Projeto Agrinho | Sustentabilidade e Tecnologia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="container header-container">
+            <!-- Logo com ícone SVG inline -->
+            <a href="#" class="logo" aria-label="Página inicial do Agrinho">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Agrinho
+            </a>
+            
+            <nav aria-label="Navegação principal">
+                <ul class="nav-menu">
+                    <li><a href="#tecnologias">Inovações</a></li>
+                    <li><a href="#galeria">Práticas Sustentáveis</a></li>
+                    <li><a href="#jogo">Desafio</a></li>
+                    <li><a href="#faq">Perguntas</a></li>
+                </ul>
+            </nav>
+            
+            <div class="accessibility-controls">
+                <button id="btn-decrease-font" aria-label="Diminuir tamanho da fonte">A-</button>
+                <button id="btn-increase-font" aria-label="Aumentar tamanho da fonte">A+</button>
+                <button id="btn-high-contrast" aria-label="Alternar alto contraste" aria-pressed="false">Contraste</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section com Imagem de Fundo e Overlay -->
+        <section class="hero scroll-reveal" aria-labelledby="hero-title">
+            <div class="hero-overlay" aria-hidden="true"></div>
+            
+            <div class="container hero-content">
+                <h1 id="hero-title">Agrinho: O Futuro do Campo é Sustentável</h1>
+                <p>Equilíbrio perfeito entre tecnologia de ponta, produtividade e o respeito à mãe natureza. Descubra as práticas que transformam a agricultura.</p>
+                <a href="#tecnologias" class="btn" role="button">Conhecer Mais</a>
+            </div>
+
+            <!-- Shape Divider (Ondas) para transição suave -->
+            <div class="shape-divider" aria-hidden="true">
+                <svg data-name="Wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C-17.14,94.15,20.13,91.82,60.5,84.97,143.23,70.88,247.66,69.58,321.39,56.44Z" fill="currentColor"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Cards Section (Tecnologias) -->
+        <section id="tecnologias" class="features scroll-reveal" aria-labelledby="features-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="features-title">Tecnologia Aliada à Terra</h2>
+                    <p>Inovações do Projeto Agrinho focadas em maximizar a produção sem prejudicar o solo.</p>
+                </header>
+                <div class="grid-cards" id="cards-container">
+                    <!-- JS renderiza os cards com imagens aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Carousel Section (Galeria de Práticas) -->
+        <section id="galeria" class="about scroll-reveal" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="about-title">Nossas Práticas em Ação</h2>
+                    <p>Sistemas em equilíbrio para preservar os biomas e nutrir o plantio.</p>
+                </header>
+                
+                <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Galeria de práticas sustentáveis">
+                    <button class="carousel-btn prev" aria-label="Slide anterior">&lt;</button>
+                    <div class="carousel-track-container">
+                        <ul class="carousel-track" id="carousel-content">
+                            <!-- JS renderiza conteúdos iterativos do carrossel aqui -->
+                        </ul>
+                    </div>
+                    <button class="carousel-btn next" aria-label="Próximo slide">&gt;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section (Missão Colheita) -->
+        <section id="jogo" class="game-area scroll-reveal" aria-labelledby="game-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="game-title">Desafio Missão Colheita</h2>
+                    <p>Um mini-jogo interativo para testar seus conhecimentos sustentáveis!</p>
+                </header>
+
+                <div id="game-section" aria-label="Área do jogo" role="application">
+                    <div id="ui-container">
+                        <div class="stat-box">Pontos: <span id="score">0</span></div>
+                        <div class="stat-box">Tempo: <span id="timer">60</span>s</div>
+                    </div>
+
+                    <canvas id="game-canvas"></canvas>
+
+                    <!-- Tela Inicial -->
+                    <div id="start-screen" class="game-overlay">
+                        <div class="game-card">
+                            <h3>Agrinho 2026</h3>
+                            <p>Bem-vindo ao Desafio da Colheita Sustentável!</p>
+                            <p style="font-size: 0.9rem; margin-bottom: 20px;">Colhe alimentos saudáveis, evita pragas e recolhe a água.</p>
+                            <div style="text-align: left; font-size: 0.85rem; background: #f0f0f0; padding: 10px; border-radius: 10px; margin-bottom: 20px;">
+                                🍎 Milho / Maçã / Feijão: +10 a 15 pts<br>
+                                💧 Água: +20 pts<br>
+                                🐛 Pragas: -15 pts
+                            </div>
+                            <button class="game-btn" id="btn-start-game">Começar Colheita</button>
+                        </div>
+                    </div>
+
+                    <!-- Tela Final -->
+                    <div id="end-screen" class="game-overlay hidden">
+                        <div class="game-card">
+                            <h3 id="end-title">Fim da Estação!</h3>
+                            <p id="end-message"></p>
+                            <h2 id="final-score" style="font-size: 2.5rem; color: #4caf50;">0</h2>
+                            <p id="educational-tip" style="font-style: italic; color: #666;"></p>
+                            <button class="game-btn" id="btn-restart-game">Jogar Novamente</button>
+                        </div>
+                    </div>
+
+                    <!-- Controles Mobile -->
+                    <div id="controls">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <div></div>
+                            <div class="touch-btn" id="btn-up" aria-label="Cima">▲</div>
+                            <div></div>
+                            <div class="touch-btn" id="btn-left" aria-label="Esquerda">◀</div>
+                            <div class="touch-btn" id="btn-down" aria-label="Baixo">▼</div>
+                            <div class="touch-btn" id="btn-right" aria-label="Direita">▶</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq scroll-reveal" aria-labelledby="faq-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="faq-title">Dúvidas Frequentes sobre o Agrinho</h2>
+                </header>
+                <div class="accordion" id="accordion-container">
+                    <!-- JS renderiza o acordeão aqui -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-content">
+            <p>&copy; 2026 Projeto Agrinho. Foco na Agricultura e Sustentabilidade.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

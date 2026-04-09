@@ -1,0 +1,598 @@
+/* =========================================
+   VARIÁVEIS DE DESIGN SYSTEM (:root)
+   -> Modifique aqui para alterar cores, espaçamentos 
+   ========================================= */
+:root {
+    /* Paleta Visual (Tons de Verde e Terra) */
+    --color-primary: #2d6a4f;    /* Verde profundo */
+    --color-secondary: #52b788;  /* Verde folha vibrante */
+    --color-earth-dark: #6e4428; /* Marrom escuro da terra */
+    --color-earth-light: #bf9064; /* Marrom claro arenoso */
+    
+    /* Neutros e Fundos */
+    --color-text: #2b2b2b;
+    --color-text-light: #5a5a5a;
+    --color-bg: #f9f8f6;         /* Off-white quente */
+    --color-surface: #ffffff;    /* Fundo dos cards brancos */
+    
+    /* Estrutura visual */
+    --radius: 12px;              /* Bordas mais arredondadas e amigáveis */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 5rem;
+    
+    /* Tipografia Controlável */
+    --font-base: 16px;
+    --transition-speed: 0.3s;
+}
+
+/* =========================================
+   TEMA DE ALTO CONTRASTE (Acessibilidade)
+   ========================================= */
+body.high-contrast {
+    --color-primary: #000000;
+    --color-secondary: #ffff00;
+    --color-earth-dark: #000000;
+    --color-earth-light: #ffff00;
+    --color-text: #ffffff;
+    --color-text-light: #cccccc;
+    --color-bg: #121212;
+    --color-surface: #000000;
+}
+
+body.high-contrast * {
+    border-color: #ffff00 !important;
+}
+
+body.high-contrast a,
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast p {
+    color: #ffff00;
+}
+
+body.high-contrast .btn,
+body.high-contrast .carousel-btn,
+body.high-contrast .accessibility-controls button {
+    background-color: #000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.high-contrast .btn:hover,
+body.high-contrast .accessibility-controls button:focus {
+    background-color: #ffff00 !important;
+    color: #000 !important;
+}
+
+body.high-contrast .hero-overlay {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* =========================================
+   BASE E RESET
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    font-size: var(--font-base);
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) 0;
+}
+
+/* Tipografia de Seções */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+.section-header h2 {
+    color: var(--color-primary);
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* =========================================
+   HEADER & NAVEGAÇÃO
+   ========================================= */
+.header {
+    background-color: var(--color-surface);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--color-secondary);
+}
+
+.header-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) 0;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--color-earth-dark);
+    font-weight: 600;
+    transition: color var(--transition-speed);
+}
+
+.nav-menu a:hover, .nav-menu a:focus {
+    color: var(--color-secondary);
+}
+
+.accessibility-controls button {
+    background: var(--color-earth-dark);
+    color: #fff;
+    border: 2px solid transparent;
+    padding: 0.5rem 0.8rem;
+    cursor: pointer;
+    border-radius: var(--radius);
+    margin-left: 0.3rem;
+    font-weight: bold;
+    transition: transform 0.2s, background var(--transition-speed);
+}
+.accessibility-controls button:focus, .accessibility-controls button:hover {
+    background: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+/* =========================================
+   SEÇÃO HERO (Fundo e Overlay)
+   ========================================= */
+.hero {
+    position: relative;
+    /* Imagem de Fundo (Pode ser alterada aqui) */
+    background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    color: #fff;
+    text-align: center;
+    padding: calc(var(--spacing-xl) * 1.5) 0 var(--spacing-xl);
+    overflow: hidden;
+}
+
+/* Overlay Escuro para Legibilidade */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(45, 106, 79, 0.8) 0%, rgba(110, 68, 40, 0.7) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Fica acima do overlay */
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Fonte fluida */
+    margin-bottom: var(--spacing-md);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    color: #ffffff;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-lg);
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    color: #f1f1f1;
+}
+
+/* SHAPE DIVIDER (Ondas SVGs Inline) */
+.shape-divider {
+    position: absolute;
+    bottom: -1px; /* Evita falha de pixel rendering */
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 2;
+    color: var(--color-bg); /* O SVG herda essa cor pelo "fill: currentColor" */
+}
+.shape-divider svg {
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 60px;
+}
+@media (min-width: 768px) {
+    .shape-divider svg { height: 100px; }
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    background-color: var(--color-earth-light);
+    color: #fff;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 50px; /* Botão em pílula */
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: 2px solid transparent;
+    transition: background-color var(--transition-speed), transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.btn:hover, .btn:focus {
+    background-color: var(--color-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   GRID FLEXÍVEL DE CARDS (Mobile-First)
+   -> Altere a prop. 'grid-template-columns'
+   ========================================= */
+.grid-cards {
+    display: grid;
+    grid-template-columns: 1fr; /* Coluna única no Mobile */
+    gap: var(--spacing-lg);
+}
+
+.card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden; /* Mantém a imagem dentro dos cantos arredondados */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    background-color: #f8fbf9; /* Mudança sutil na cor de fundo */
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Garante o recorte perfeito sem distorcer */
+    border-bottom: 4px solid var(--color-secondary);
+    transition: transform var(--transition-speed) ease;
+}
+
+.card:hover .card-image {
+    transform: scale(1.05); /* Animação de zoom na imagem ilustrada */
+}
+
+.card-body {
+    padding: var(--spacing-md);
+    flex-grow: 1;
+}
+
+.card h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* =========================================
+   CAROUSEL ESTRUTURADO COM IMAGENS
+   ========================================= */
+.carousel {
+    position: relative;
+    width: 100%;
+    margin-top: var(--spacing-md);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.carousel-track-container {
+    overflow: hidden;
+    width: 100%; 
+}
+.carousel-track {
+    display: flex;
+    list-style: none;
+    transition: transform 0.5s ease-in-out;
+}
+.carousel-slide {
+    min-width: 100%;
+    position: relative;
+}
+.carousel-slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay no texto do slide do carrossel */
+.carousel-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    color: #fff;
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+    text-align: left;
+}
+.carousel-content h3 {
+    font-size: 1.5rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: background var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+@keyframes pulse-btn {
+    0% {
+        box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.7);
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        box-shadow: 0 0 20px 8px rgba(82, 183, 136, 0.5);
+        transform: translateY(-50%) scale(1.15);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(82, 183, 136, 0);
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+.carousel-btn:hover { 
+    background: var(--color-secondary); 
+    animation: pulse-btn 1.5s infinite; /* Animação de pulsação contínua e brilho */
+}
+.carousel-btn.prev { left: 1rem; }
+.carousel-btn.next { right: 1rem; }
+
+/* =========================================
+   ACCORDION (FAQ System)
+   ========================================= */
+.accordion {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+.accordion-item {
+    background-color: var(--color-surface);
+    border: 1px solid #e0e0e0;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    padding: var(--spacing-md);
+    background: var(--color-surface);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-earth-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background var(--transition-speed);
+}
+.accordion-header:hover {
+    background: var(--color-bg);
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    padding: 0 var(--spacing-md);
+    background-color: var(--color-surface);
+}
+.accordion-content.active {
+    max-height: 500px;
+    padding: var(--spacing-md);
+    border-top: 1px dashed #ccc;
+}
+
+/* =========================================
+   SCROLL REVEAL (Animação de Entrada)
+   ========================================= */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+.footer {
+    background-color: var(--color-earth-dark);
+    color: #fff;
+    text-align: center;
+}
+.footer p { color: inherit; }
+
+/* =========================================
+   MEDIA QUERIES (Desktop via min-width)
+   -> Define layouts em telas maiores
+   ========================================= */
+@media (min-width: 768px) {
+    /* Altera as colunas dos cards para 3 no modo Desktop */
+    .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .header-container {
+        flex-direction: row;
+    }
+}
+
+/* =========================================
+   JOGO MISSÃO COLHEITA
+   ========================================= */
+#game-section {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    margin: 0 auto;
+    background-color: #87ceeb; /* sky-blue */
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    touch-action: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+#ui-container {
+    position: absolute;
+    top: 20px;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    font-weight: bold;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    border: 2px solid var(--color-primary);
+}
+
+#game-canvas {
+    background-color: #7cb342;
+    background-image: radial-gradient(#689f38 10%, transparent 10%);
+    background-size: 30px 30px;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.game-card {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.game-card h3 { color: var(--color-primary); margin-bottom: 10px; font-size: 1.8rem; }
+
+.game-btn {
+    background: var(--color-secondary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s;
+    font-weight: bold;
+}
+.game-btn:active { transform: scale(0.95); }
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    display: none;
+    gap: 20px;
+    z-index: 50;
+    width: 100%;
+    justify-content: center;
+}
+
+.touch-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    #controls { display: flex; }
+}
+
+.hidden { display: none !important; }
